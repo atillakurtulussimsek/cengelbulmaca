@@ -1,0 +1,16 @@
+name: Sözlük denetimi
+on:
+  pull_request:
+    paths: ['kelimeler.txt', 'scripts/denetle.mjs']
+  push:
+    branches: [main]
+    paths: ['kelimeler.txt', 'scripts/denetle.mjs']
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/denetle.mjs kelimeler.txt
