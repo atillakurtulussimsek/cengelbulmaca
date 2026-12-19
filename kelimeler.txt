@@ -2,77 +2,77 @@
 # Biçim: KELİME|Tanım  ya da birden çok tanım için  KELİME|Tanım 1;Tanım 2
 # Kelimeler büyük harf ve Türkçe karakterle yazılır. Â Î Û Q W X kullanılmaz.
 # '#' ile başlayan satırlar yorumdur. Ayrıntılar için CONTRIBUTING.md.
-AK|Beyaz
-AL|Kırmızı
-AN|Çok kısa süre
-AR|Utanma duygusu
-AS|Kâğıt oyununda birli
-AT|Binek hayvanı
-AY|Dünyanın uydusu
+AK|Beyaz;Lekesiz, temiz
+AL|Kırmızı;Alüminyumun simgesi
+AN|Çok kısa süre;Lahza
+AR|Utanma duygusu;Yüz metrekare;Argonun simgesi
+AS|Kâğıt oyununda birli;Usta, birinci
+AT|Binek hayvanı;Satrançta bir taş
+AY|Dünyanın uydusu;Otuz gün
 AV|Avlanan hayvan
-AŞ|Pişmiş yemek
+AŞ|Pişmiş yemek;Anonim şirket (kısaltma)
 AZ|Çok karşıtı
-AĞ|Balık tutma aracı
-EK|Katkı, ilave
-EL|Yabancı
-EN|Genişlik
-ER|Asker
+AĞ|Balık tutma aracı;Örümceğin ördüğü
+EK|Katkı, ilave;Kelimeye eklenen parça
+EL|Yabancı;Beş parmaklı organ
+EN|Genişlik;Pek, çok
+ER|Asker;Yiğit
 ET|Kasaptan alınır
-EV|Konut
-EŞ|Hayat arkadaşı
+EV|Konut;Hane
+EŞ|Hayat arkadaşı;Benzer, denk
 İL|Vilayet
-İN|Mağara
-İP|Halat
-İZ|Ayak bırakır
-İÇ|Dış karşıtı
-İŞ|Uğraş, görev
+İN|Mağara;Hayvan yuvası
+İP|Halat;Urgan
+İZ|Ayak bırakır;Belirti
+İÇ|Dış karşıtı;Ortası
+İŞ|Uğraş, görev;Meslek
 OD|Ateş
-OK|Yayla atılır
+OK|Yayla atılır;Yön işareti
 ON|Dokuzdan sonra
-OT|Bitki
-OY|Seçimde kullanılır
+OT|Bitki;Çayırda biter
+OY|Seçimde kullanılır;Rey
 ÖÇ|İntikam
-ÖZ|Esas, cevher
+ÖZ|Esas, cevher;Kendi
 ÖN|Arka karşıtı
 UN|Ekmeğin hammaddesi
 UR|Tümör
 US|Akıl
 UÇ|Sivri kenar
 UD|Mızraplı çalgı
-ÜN|Şöhret
+ÜN|Şöhret;Ses, seda
 ÜÇ|İkiden sonra
-SU|Hayat kaynağı
-NE|Neonun simgesi
+SU|Hayat kaynağı;Ab
+NE|Neonun simgesi;Hangi şey
 NA|Sodyumun simgesi
 FE|Demirin simgesi
 CA|Kalsiyumun simgesi
 AG|Gümüşün simgesi
 AU|Altının simgesi
-RA|Mısır güneş tanrısı
+RA|Mısır güneş tanrısı;Radyumun simgesi
 LA|Bir nota
 Mİ|Bir nota
 RE|Bir nota
 DO|Bir nota
 FA|Bir nota
-Sİ|Bir nota
+Sİ|Bir nota;Silisyumun simgesi
 YA|Veya
 VE|Bağlaç
 DE|Söyle
 ŞU|İşaret sıfatı
 BU|Yakını gösterir
-AB|Avrupa Birliği (kısaltma)
+AB|Avrupa Birliği (kısaltma);Su (eski dilde)
 TL|Türk lirası (kısaltma)
 KM|Kilometre (kısaltma)
 CM|Santimetre (kısaltma)
 TV|Televizyon (kısaltma)
 MS|Milattan sonra (kısaltma)
 MÖ|Milattan önce (kısaltma)
-ANA|Anne
+ANA|Anne;Esas
 ATA|Ecdat
 ARI|Bal yapan böcek
-ADA|Etrafı su ile çevrili kara
+ADA|Etrafı su ile çevrili kara;Kız adı
 ACI|Elem, keder
-ARA|Fasıla
+ARA|Fasıla;İki şeyin arası
 ASA|Değnek
 AMA|Fakat
 ANI|Hatıra
@@ -86,7 +86,7 @@ AYI|Bal sever
 ALT|Üst karşıtı
 BAL|Arının ürünü
 BAŞ|Kafa
-BEL|Bahçıvan küreği
+BEL|Bahçıvan küreği;Gövdenin ortası
 BEY|Erkeğe saygı sözü
 BİR|Sayıların ilki
 BOY|Uzunluk
@@ -96,14 +96,14 @@ BAZ|Asidin karşıtı
 BEŞ|Dörtten sonra
 CAN|Ruh
 CAM|Pencere malzemesi
-ÇAY|Rize'nin ürünü
+ÇAY|Rize'nin ürünü;Küçük akarsu
 ÇAĞ|Devir
 ÇÖL|Kumluk yer
 ÇOK|Az karşıtı
 DAĞ|Yüksek yer
 DAL|Ağacın kolu
 DEV|Çok büyük
-DİL|Lisan
+DİL|Lisan;Organ ve lisan
 DİZ|Bacağın bükülen yeri
 DUA|Yakarış
 DUL|Eşi ölmüş
@@ -114,13 +114,13 @@ DEF|Tef
 EBE|Doğum yaptıran
 ECE|Kraliçe
 EDA|Naz, işve
-ELA|Ela göz rengi
+ELA|Yeşile çalan göz rengi
 ERK|Güç, iktidar
 FAL|Kehanet
 GAZ|Benzin
 GEN|Kalıtım birimi
 GÖL|Durgun su
-GÖZ|Görme organı
+GÖZ|Görme organı;Pınar, kaynak
 GÜL|Dikenli çiçek
 GÜN|Yirmi dört saat
 GOL|Futbolda sayı
@@ -139,7 +139,7 @@ KAN|Damarda dolaşır
 KAR|Beyaz yağış
 KAŞ|Gözün üstünde
 KAT|Bina bölümü
-KAZ|Kümes hayvanı
+KAZ|Kümes hayvanı;Kümes kuşu
 KEL|Saçsız
 KIL|Tüy
 KIŞ|Soğuk mevsim
@@ -163,7 +163,7 @@ MUŞ|Doğuda bir il
 NAL|At ayakkabısı
 NAR|Taneli meyve
 NEM|Rutubet
-NUR|Işık
+NUR|Işık;Kız adı
 NAM|Ün, şöhret
 NİL|Mısır'ın nehri
 NOT|Karne derecesi
@@ -171,7 +171,7 @@ NAZ|Eda
 NEY|Kamıştan çalgı
 OBA|Göçebe çadırı
 ODA|Evin bölümü
-OYA|İğne işi süs
+OYA|İğne işi süs;Kız adı
 OVA|Düz geniş arazi
 ÖRF|Gelenek
 ÖTE|Beri karşıtı
@@ -192,7 +192,7 @@ SÖZ|Kelam
 SÜT|Beyaz içecek
 SAL|Tahta yüzer araç
 SAP|Bitkinin gövdesi
-SOL|Sağ karşıtı
+SOL|Sağ karşıtı;Bir nota
 SAĞ|Sol karşıtı
 SET|Tenis bölümü
 ŞAN|Ün
@@ -307,7 +307,7 @@ NANE|Ferahlatıcı bitki
 NEŞE|Sevinç
 NİNE|Büyükanne
 NOTA|Müzik işareti
-OCAK|Yılın ilk ayı
+OCAK|Yılın ilk ayı;Mutfakta pişirme yeri
 ODUN|Yakacak
 OKUL|Mektep
 OLAY|Hadise
@@ -354,11 +354,11 @@ YAKA|Gömlek kısmı
 YAPI|Bina
 YARA|Bere
 YASA|Kanun
-YAZI|Kalemle yazılır
+YAZI|Kalemle oluşturulur
 YEDİ|Altıdan sonra
 YELE|Aslanın boyun kılı
 YENİ|Eski karşıtı
-ADANA|Kebabıyla ünlü il
+ADANA|Kebabıyla ünlü il;Pamuğuyla ünlü il
 AKŞAM|Gün batımı
 ARABA|Taşıt
 ARMUT|Ağaç meyvesi
@@ -402,7 +402,7 @@ HÜZÜN|Keder
 İZMİR|Ege'nin incisi
 KAHVE|Telveli içecek
 KALEM|Yazı aracı
-KANUN|Yasa
+KANUN|Yasa;Telli çalgı
 KARGA|Gaklayan kuş
 KARNE|Not belgesi
 KAVUN|Yazlık meyve
@@ -466,7 +466,7 @@ TATİL|Dinlenme
 TATLI|Acı karşıtı
 TAVUK|Yumurtlar
 TEKNE|Küçük gemi
-TEKER|Tekerlek
+TEKER|Arabanın yuvarlağı
 TİLKİ|Kurnaz hayvan
 TOKAT|Şamar
 TUVAL|Resim bezi
@@ -504,3 +504,585 @@ MADALYA|Derece ödülü
 OKYANUS|Büyük deniz
 TEBEŞİR|Kara tahta kalemi
 TİYATRO|Sahne sanatı
+# --- 2 harfliler: ünlemler, eski sözler
+AD|İsim;Nam
+AF|Bağışlama
+AH|Hayıflanma sözü
+EH|Fena değil
+EY|Seslenme ünlemi
+OH|Rahatlama ünlemi
+ÖD|Safra
+UF|Ağrı ünlemi
+İT|Köpek
+İS|Duman lekesi
+İM|İşaret (eski)
+# --- 2 harfliler: element simgeleri
+HE|Helyumun simgesi
+Lİ|Lityumun simgesi
+BE|Berilyumun simgesi
+MG|Magnezyumun simgesi
+CO|Kobaltın simgesi
+Nİ|Nikelin simgesi
+CU|Bakırın simgesi
+ZN|Çinkonun simgesi
+SN|Kalayın simgesi
+PB|Kurşunun simgesi
+HG|Cıvanın simgesi
+PT|Platinin simgesi
+KR|Kriptonun simgesi
+RN|Radonun simgesi
+CL|Klorun simgesi
+BR|Bromun simgesi
+MN|Manganezin simgesi
+CR|Kromun simgesi
+Tİ|Titanyumun simgesi
+# --- kısaltmalar
+KG|Kilogram (kısaltma)
+LT|Litre (kısaltma)
+MM|Milimetre (kısaltma)
+DR|Doktor (kısaltma)
+GB|Gigabayt (kısaltma)
+MB|Megabayt (kısaltma)
+KB|Kilobayt (kısaltma)
+TC|Devletimizin kısaltması
+BM|Dünya örgütü (kısaltma)
+TDK|Türk Dil Kurumu (kısaltma)
+TRT|Devlet yayın kuruluşu
+THY|Ulusal hava yolu (kısaltma)
+PTT|Posta kurumu (kısaltma)
+ABD|Amerika (kısaltma)
+KDV|Bir vergi (kısaltma)
+MEB|Eğitim bakanlığı (kısaltma)
+YÖK|Yükseköğretim Kurulu
+ODTÜ|Ankara'da bir üniversite
+NATO|Kuzey Atlantik ittifakı
+# --- 3 harfliler
+ABA|Kaba yün kumaş
+ADİ|Bayağı
+AFİ|Caka, gösteriş
+AĞA|Köy büyüğü
+ALG|Su yosunu
+ALİ|Erkek adı
+ALO|Telefonda seslenme
+ANT|Yemin
+ARK|Su kanalı
+ARŞ|Askerî yürü komutu
+AYA|El içi
+AZI|Köpek dişi
+BAR|Erzurum oyunu
+BAS|Kalın ses
+BEK|Futbolda savunmacı
+BEN|Deride leke;Kendim
+BİT|Asalak böcek
+BOR|Değerli maden
+BOŞ|Dolu karşıtı
+CAZ|Müzik türü
+CEP|Giysi kesesi
+CİN|Görünmez varlık;Kurnaz
+CİP|Arazi taşıtı
+CÜZ|Kitap bölümü
+ÇAD|Afrika ülkesi
+ÇAM|İğne yapraklı ağaç
+ÇAN|Büyük zil
+ÇAP|Dairenin genişliği
+ÇAR|Rus hükümdarı
+ÇİĞ|Pişmemiş;Sabah damlası
+ÇİL|Yüzde benek
+ÇİM|Yeşil örtü
+BAĞ|Üzüm yetişen yer;İlişki
+KOZ|Ceviz;Üstün kâğıt rengi
+YAŞ|Ömür;Islak
+TEZ|Çabuk;Sav
+ÇİN|Seddiyle ünlü ülke
+ÇİT|Bahçe sınırı
+ÇÖP|Atık
+ÇUL|Kaba dokuma
+DAM|Çatı
+DAR|Geniş karşıtı
+DEK|Kadar
+DEM|Çayın kıvamı;Zaman
+DİP|Taban
+DİŞ|Ağızda bulunur
+DÖL|Nesil
+DÜZ|Pürüzsüz
+EFE|Ege yiğidi
+EGE|Bir deniz
+EMU|Uçamayan kuş
+FAN|Pervane
+FAR|Araba lambası
+FAS|Afrika ülkesi
+FEN|Bilim
+FER|Işık, parlaklık
+FES|Püsküllü başlık
+FİL|Hortumlu hayvan
+FİŞ|Elektrik ucu;Alışveriş belgesi
+FON|Arka plan
+GAR|Tren istasyonu
+GEM|At ağzına takılır
+GİZ|Sır
+GÖÇ|Yer değiştirme
+GÖK|Sema
+GÜÇ|Kuvvet
+GÜZ|Sonbahar
+HAZ|Zevk
+HEP|Daima
+HER|Bütün
+HIZ|Sürat
+HİÇ|Sıfır
+HOŞ|Güzel
+HUN|Eski Türk devleti
+İLE|Bağlaç
+İNÇ|Uzunluk birimi
+İYE|Sahip
+KAP|Kase
+KEK|Hamur tatlısı
+KEM|Kötü
+KIR|Açık arazi
+KIZ|Oğul karşıtı
+KİL|Balçık
+KİM|Soru zamiri
+KİR|Pislik
+KOD|Şifre
+KÖR|Görmeyen
+KUR|Döviz fiyatı
+KÜF|Bayatlıkta oluşur
+KÜL|Yanma artığı
+LAV|Volkan akıntısı
+LEŞ|Hayvan ölüsü
+LİF|Tel tel yapı
+LOŞ|Az ışıklı
+MAİ|Mavi
+MAT|Parlak olmayan;Satrançta son
+MİT|Efsane
+MOR|Menekşe rengi
+MUZ|Sarı meyve
+NET|Açık, belirgin
+OTO|Otomobil
+ÖRS|Demircinin dövme taşı
+PAK|Temiz
+PAS|Demirde oluşur;Topu arkadaşa verme
+PEK|Çok
+PİR|Ulu kişi
+POZ|Fotoğraf duruşu
+PÜR|Saf, tam
+RAP|Müzik türü
+RUH|Can
+SAF|Katıksız;Dizi, sıra
+SAK|Uyanık
+SAN|Unvan
+SEK|Su katılmamış
+SEN|Ben değil
+SER|Baş (eski)
+SIK|Yoğun
+SİS|Yere inmiş bulut
+SOM|Saf, katıksız
+SOS|Yemek salçası
+SUÇ|Kabahat
+ŞAH|Hükümdar;Satrançta kral
+ŞAM|Suriye'nin başkenti
+ŞEN|Neşeli
+ŞER|Kötülük
+ŞIK|Zarif;Seçenek
+ŞOK|Sarsıntı
+ŞUH|Cilveli
+TAK|Kemerli giriş
+TAN|Şafak
+TAS|Metal kap
+TAT|Lezzet
+TAV|Uygun ısı
+TEF|Zilli çalgı
+TEK|Yalnız;Çift karşıtı
+TEN|Cilt
+TİP|Tür, çeşit
+TOY|Deneyimsiz
+TOZ|Toprak zerresi
+TÖR|Başköşe
+TUŞ|Klavye düğmesi
+TÜL|İnce perde
+TÜP|Gaz kabı
+ÜYE|Aza
+VAH|Acıma sözü
+VAT|Elektrik birimi
+YAK|Tibet sığırı
+YAN|Kenar
+YAT|Gezinti teknesi
+YAY|Ok atan araç
+YEM|Hayvan besini
+YEN|Japon parası
+YİV|Oluk
+YOK|Var karşıtı
+YÜK|Ağırlık
+ZAM|Fiyat artışı
+ZAN|Sanı
+ZIT|Karşıt
+ZOR|Kolay karşıtı
+# --- isimler
+EMRE|Erkek adı
+ESRA|Kız adı
+ASLI|Kız adı
+AYŞE|Kız adı
+İPEK|Böcek ürünü kumaş;Kız adı
+DEFNE|Kız adı;Yaprağı baharat ağaç
+# --- 4 harfliler
+ADAK|Nezir
+ADAM|İnsan
+AFET|Felaket
+AĞIR|Hafif karşıtı
+AĞIT|Ölüm türküsü
+AKİK|Kırmızı süs taşı
+AKIN|Hücum
+ALAN|Saha
+ALEV|Ateşin yalımı
+ALIN|Yüzün üst kısmı
+AMAÇ|Hedef
+ANIT|Abide
+ARMA|Gemi donanımı;Simge
+ASLA|Hiçbir zaman
+ASMA|Üzüm bitkisi
+ATAK|Saldırı
+ATIK|Artık madde
+AYAK|Bacağın ucu
+AYAR|Düzen, kıvam
+AZİM|Kararlılık
+AZOT|Havanın çoğu
+BAKÜ|Azerbaycan'ın başkenti
+BALE|Dans sanatı
+BANK|Oturak
+BATI|Bir yön
+BAZI|Kimi
+BENT|Su seti
+BERE|Yara;Şapka
+BİLE|Dahi
+BORÇ|Verecek
+BUĞU|Buhar
+CİLT|Ten;Kitap kapağı
+CİVA|Sıvı metal
+CÜCE|Çok kısa boylu
+ÇABA|Gayret
+ÇALI|Kısa ağaççık
+ÇARE|Derman
+ÇATI|Dam
+ÇENE|Yüzün alt kısmı
+ÇİFT|Tek karşıtı
+ÇİNİ|Desenli seramik
+DADI|Çocuk bakıcısı
+DEHA|Üstün zekâ
+DERİ|Ten
+DERT|Tasa
+DİNÇ|Zinde
+DOST|Yakın arkadaş
+EBRU|Su üstünde boyama
+EDEP|Terbiye
+EFOR|Çaba
+EĞRİ|Doğru karşıtı
+ELÇİ|Diplomat
+ENSE|Başın arkası
+ESER|Yapıt
+ESNA|Sıra, an
+EŞEK|Anırır
+EŞİK|Kapı altı
+ETİK|Ahlak bilimi
+EVET|Hayır karşıtı
+FİDE|Yeni bitki
+FİRE|Kayıp
+FLÜT|Üflemeli çalgı
+FOTON|Işık parçacığı
+GAGA|Kuşun ağzı
+GALA|Tören gösterimi
+GANA|Afrika ülkesi
+GAYE|Amaç
+GÜVE|Kumaş yiyen böcek
+HALK|Ahali
+HARF|Yazı işareti
+HECE|Kelime parçası
+HİLE|Dalavere
+IRAK|Uzak;Komşu ülke
+İBRE|Gösterge kolu
+İKAZ|Uyarı
+İKİZ|Aynı doğumdan kardeş
+İLİK|Kemik içi;Düğme deliği
+İNCE|Kalın karşıtı
+İNCİ|İstiridye taşı
+İRAN|Komşu ülke
+İYON|Yüklü atom
+İZAH|Açıklama
+KABA|Nazik karşıtı
+KAFA|Baş
+KAMP|Çadırlı konaklama
+KAYA|Büyük taş
+KAZA|Beklenmedik olay
+KEFE|Terazi tablası
+KENE|Kan emen böcek
+KESE|Para torbası;Hamam bezi
+KİLO|Ağırlık birimi
+KİVİ|Tüylü meyve;Uçamayan kuş
+KOLA|Gazlı içecek
+KORO|Toplu şarkı
+KOZA|İpek böceği evi
+KOVA|Su kabı;Bir burç
+DOLU|Boş karşıtı;Buz yağışı
+KÖSE|Sakalsız
+KREM|Cilt merhemi
+KÜBA|Karayip ülkesi
+KUYU|Su çekilen çukur
+KÜRE|Yuvarlak cisim
+LALE|Osmanlı çiçeği
+LAMA|And devesi
+LAOS|Asya ülkesi
+LEKE|Kir izi
+LİMA|Peru'nun başkenti
+LİSE|Ortaöğretim okulu
+LÜLE|Bukle
+MAÇA|Kâğıt oyununda renk
+MALİ|Afrika ülkesi
+MAMA|Bebek yemeği
+MANA|Anlam
+MARS|Kızıl gezegen
+MAVİ|Gök rengi
+MERA|Otlak
+MİDE|Sindirim organı
+MİSK|Güzel koku
+MODA|Revaçta olan
+MOLA|Dinlenme arası
+OBUR|Pisboğaz
+ODAK|Merkez
+OKKA|Eski ağırlık ölçüsü
+OKUR|Okuyucu
+OLUK|Su yolu
+OMAN|Arap ülkesi
+OMUZ|Kolun bağlandığı yer
+OSLO|Norveç'in başkenti
+OTAĞ|Hükümdar çadırı
+ÖBÜR|Diğeri
+ÖDÜL|Mükâfat
+ÖKÜZ|Saban çeker
+ÖLÇÜ|Miktar
+ÖZEL|Genel karşıtı
+PALA|Eğri kılıç
+PARK|Yeşil alan
+PERU|Güney Amerika ülkesi
+PİDE|Fırın ekmeği
+PİRE|Sıçrayan böcek
+POST|Hayvan derisi
+RİGA|Letonya'nın başkenti
+RİSK|Tehlike olasılığı
+ROMA|İtalya'nın başkenti
+SADE|Yalın
+SEMT|Mahalle
+SERA|Camlı yetiştirme yeri
+SİNE|Göğüs
+SOLO|Tek kişilik icra
+SÜRE|Müddet
+SÜRÜ|Hayvan topluluğu
+ŞAKA|Latife
+ŞART|Koşul
+ŞATO|Kale saray
+ŞİLİ|Uzun ince ülke
+ŞİŞE|Cam kap
+TAHT|Hükümdar koltuğu
+TAKI|Süs eşyası
+TANE|Adet
+TAPU|Mülk belgesi
+TEMA|Konu
+TERS|Düz karşıtı
+TOGO|Afrika ülkesi
+TOKA|Saç tutturucu
+TÖRE|Gelenek
+TURP|Kök sebze
+UCUZ|Pahalı karşıtı
+UĞUR|Talih
+UMAY|Eski Türk tanrıçası
+URBA|Giysi
+UYUM|Ahenk
+ÜLKÜ|İdeal
+ÜRÜN|Mahsul
+VAAT|Söz verme
+VALİ|İl yöneticisi
+VALS|Dans türü
+VAZO|Çiçek kabı
+VEDA|Ayrılış
+VERİ|Bilgi kaydı
+YALI|Su kenarı köşkü
+YAMA|Delik kapatıcı
+YUVA|Kuş evi
+ZARF|Mektup kılıfı
+ZOKA|Sahte balık yemi
+# --- 5 harf ve üstü
+ALTIN|Sarı değerli maden
+ATİNA|Yunanistan'ın başkenti
+BEDEN|Vücut
+BİLEK|El ile kolun birleşimi
+BİLGİ|Malumat
+BULUT|Gökte süzülür
+BURSA|Uludağ'ın ili
+BURUN|Koku organı;Denize uzanan kara
+CEYLAN|Ahu
+ÇAĞRI|Davet
+ÇAKAL|Kurt benzeri hayvan
+ÇİÇEK|Bahçede açar
+ÇORUM|Leblebisiyle ünlü il
+DALGA|Denizde kabarır
+DİRSEK|Kolun bükülen yeri
+DİVAN|Sedir
+DUDAK|Ağzın kenarı
+DUMAN|Bacadan çıkar
+DUVAR|Yapı bölmesi
+DÜZCE|Batı Karadeniz ili
+EKSEN|Dönme doğrusu
+ENGEL|Mani
+FRANSA|Paris'in ülkesi
+GEYİK|Boynuzlu hayvan
+GİTAR|Telli çalgı
+GİZEM|Esrar
+GÖBEK|Karnın ortası
+GÖLGE|Işığın kesildiği yer
+GURUR|Övünç
+HALAT|Kalın ip
+HALAY|Toplu halk oyunu
+HASAT|Ürün toplama
+HATAY|Künefesiyle ünlü il
+HAYAT|Yaşam
+HEDEF|Amaç
+HORON|Karadeniz oyunu
+HÜCRE|Canlının birimi
+IRMAK|Nehir
+ISLAK|Kuru karşıtı
+İDDİA|Sav
+İSTEK|Arzu
+KADEH|İçki bardağı
+KAFES|Kuş evi
+KAHİRE|Mısır'ın başkenti
+KALIP|Döküm biçimi
+KANAT|Kuşun uçma organı
+KATAR|Körfez ülkesi
+KATIR|At-eşek melezi
+KAVAL|Çoban çalgısı
+KEMER|Bel kayışı
+KENYA|Afrika ülkesi
+KILIÇ|Kınlı silah
+KİLİM|Dokuma yaygı
+KİRPİ|Dikenli hayvan
+KOBRA|Zehirli yılan
+KOALA|Avustralya ayısı
+KONYA|Mevlana'nın ili
+KÖMÜR|Yakıt
+KULAK|İşitme organı
+KÜREK|Sandal itici;Kar temizleyici
+LAMBA|Aydınlatıcı
+LAZER|Yoğun ışık demeti
+LOKUM|Türk tatlısı
+MADEN|Yer altı zenginliği
+MAKAM|Türk müziğinde dizi
+MAKAS|Kesme aracı
+MALTA|Akdeniz ada ülkesi
+MANDA|Su sığırı
+MARTI|Deniz kuşu
+MASKE|Yüz örtüsü
+METEOR|Akan yıldız
+METRE|Uzunluk birimi
+MEYVE|Ağacın ürünü
+MISIR|Piramitler ülkesi;Koçanlı tahıl
+MÜZİK|Notalarla yapılır
+NADİR|Seyrek
+NAKIŞ|İşleme
+NEFES|Soluk
+NİĞDE|İç Anadolu ili
+NİMET|Lütuf
+NOKTA|Cümle sonu işareti
+ORTACA|Muğla'nın bir ilçesi
+ÖRNEK|Misal
+PANDA|Bambu yiyen ayı
+PARİS|Fransa'nın başkenti
+PASTA|Doğum günü tatlısı
+PEMBE|Gül rengi
+PİTON|Büyük yılan
+PRENS|Kral oğlu
+RADAR|Yer tespit cihazı
+RAHAT|Huzurlu
+REÇEL|Meyve ezmesi
+REFAH|Bolluk
+REHBER|Kılavuz
+RİTİM|Düzenli tempo
+ROBOT|Mekanik insan
+ROKET|Uzay aracı
+SABAH|Günün başı
+SABUN|Temizlik maddesi
+SAHİL|Kıyı
+SAKİN|Durgun
+SAMAN|Kuru sap
+SAMUR|Kürkü değerli hayvan
+SANDAL|Kürekli kayık
+SAVAŞ|Harp
+SEBZE|Bahçe ürünü
+SEFER|Yolculuk
+SEYİR|İzleme
+SİHİR|Büyü
+SİNCAP|Ceviz toplar
+SİNEK|Vızıldayan böcek
+SİVAS|Kangalın ili
+SOFYA|Bulgaristan'ın başkenti
+SOMUN|Ekmek;Cıvatanın eşi
+SONUÇ|Netice
+SÖĞÜT|Su kenarı ağacı
+ŞALVAR|Bol pantolon
+ŞEKİL|Biçim
+ŞÖLEN|Ziyafet
+TABAK|Yemek kabı
+TALEP|Arzu, dilek
+TANGO|Arjantin dansı
+TARİH|Geçmişin bilimi
+TARLA|Ekilen arazi
+TAVAN|Odanın üstü
+TAVŞAN|Uzun kulaklı hayvan
+TEKİR|Çizgili kedi
+TELAŞ|Acele
+TEMPO|Hız (müzik)
+TEPSİ|Fırın kabı
+TİMSAH|Sürüngen avcı
+TİRAN|Arnavutluk'un başkenti
+TOPAÇ|Dönen oyuncak
+TOPUK|Ayağın arkası
+TUFAN|Büyük sel
+TÜRKÜ|Halk şarkısı
+UŞAK|Ege'de bir il
+VAKİT|Zaman
+VENÜS|Çoban yıldızı
+VİRGÜL|Noktalama işareti
+YAKUT|Kırmızı süs taşı
+YANAK|Yüzün yanı
+YARIŞ|Müsabaka
+YELEK|Kolsuz giysi
+YEMEN|Arap ülkesi
+YEŞİL|Ot rengi
+YILAN|Sürüngen
+YOĞURT|Mayalı süt
+YOZGAT|İç Anadolu ili
+YUNUS|Deniz memelisi
+YÜKSEK|Alçak karşıtı
+YÜZÜK|Parmak takısı
+ZEBRA|Çizgili at
+ZEMİN|Yer
+ZEYBEK|Ege oyunu
+ZİRVE|Doruk
+ÜRDÜN|Arap ülkesi
+ISPARTA|Gülüyle ünlü il
+KAYSERİ|Pastırmasıyla ünlü il
+MALATYA|Kayısısıyla ünlü il
+DENİZLİ|Horozuyla ünlü il
+TRABZON|Karadeniz ili
+ERZURUM|Cağ kebabının ili
+DALAMAN|Muğla'nın bir ilçesi
+BAYKUŞ|Gece kuşu
+LEYLEK|Göçmen kuş
+BÜLBÜL|Ötücü kuş
+MAYMUN|Muz sever
+ZÜRAFA|Uzun boyunlu
+BALİNA|Dev deniz memelisi
+AHTAPOT|Sekiz kollu
+PARMAK|Elde beş tane
+TIRNAK|Parmak ucunda
+KİRPİK|Göz kapağı kılı
+GEZEGEN|Yıldız etrafında döner
+PİYANO|Tuşlu çalgı
+BAĞLAMA|Saz
+ÇANAKKALE|Boğazın ili
