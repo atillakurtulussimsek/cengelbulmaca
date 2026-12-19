@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çengel bulmaca</title>
+<meta name="claude:search" content="Eski gazete sayfalarındaki gibi çengel bulmaca oyunu. Tanımlar gri kutuların içinde, oklar harflerin gideceği yönü gösterir; oyuncu harfleri klavyeyle ya da ekrandaki Türkçe klavyeyle yazar. Her gün aynı günün bulmacası ve sınırsız yeni bulmaca, kontrol, harf ve kelime açma, süre tutma. Arrow-word, Swedish crossword, kare bulmaca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Narrow:wght@500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceae3,#161614);--paper:light-dark(#fbfaf6,#22211e);--ink:light-dark(#141414,#ebe7dc);--mute:light-dark(#55534d,#a9a499);--clue:light-dark(#d9d6cc,#3a3833);--fill:light-dark(#bdb9ad,#4a4740);--red:light-dark(#c8102e,#ff5a6a);--hl:light-dark(#fde7a6,#4d4220);--cur:light-dark(#f7c948,#8a6d12);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'PT Serif',Georgia,serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.mh{background:var(--paper);border-bottom:4px double var(--ink);padding:14px 16px 10px}
+.mh>div{max-width:1240px;margin:auto}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px}
+.mh h1{font:400 clamp(44px,9vw,84px)/1 'Abril Fatface',serif;margin:8px 0 4px;text-align:center;letter-spacing:.01em}
+.mh h1 span{color:var(--red)}
+.sub{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;font-style:italic;font-size:15px;border-top:1px solid var(--ink);padding-top:6px}
+</style>
+<header class="mh"><div>
+<div class="top"><span id="dt"></span><span id="no"></span><span>Fiyatı: 1 tebessüm</span></div>
+<h1>Çengel <span>Bulmaca</span></h1>
+<div class="sub"><span>Tanım kutudadır, ok yönü gösterir</span><span>·</span><span>Kalemle değil klavyeyle çözülür</span></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:22px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+.bar{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);padding:10px 14px;min-height:56px;margin-bottom:12px;position:sticky;top:0;z-index:5}
+.bar b{font:400 26px/1 'Abril Fatface',serif;color:var(--cur);flex:none;width:24px;text-align:center}
+.bar p{margin:0;font-size:17px;line-height:1.3}
+.bar small{opacity:.7;font-size:14px;white-space:nowrap}
+.wrap{overflow-x:auto;padding:4px 2px 8px}
+.bd{display:grid;grid-template-columns:repeat(var(--C),var(--cs));gap:1px;background:var(--ink);border:2px solid var(--ink);width:max-content;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bd>div{width:var(--cs);height:var(--cs);position:relative;background:var(--paper)}
+.L{cursor:pointer;display:grid;place-items:center;font:700 calc(var(--cs)*.56)/1 'PT Serif',serif}
+.L.on{background:var(--hl)}
+.L.cur{background:var(--cur)}
+.L.bad b{color:var(--red);text-decoration:line-through 2px}
+.L.rev b{color:var(--mute);font-style:italic}
+.win .L b{color:var(--ok)}
+.K{background:var(--clue)!important;display:flex;flex-direction:column;cursor:pointer;font:700 calc(var(--cs)*.2)/1.05 'Archivo Narrow',sans-serif;color:light-dark(#222,#ddd8cc)}
+.K.two{font-size:calc(var(--cs)*.165)}
+.K q{quotes:none;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:1px 2px;overflow:hidden}
+.K q span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.K.two q span{-webkit-line-clamp:3}
+.K.two q+q{border-top:1px solid var(--ink)}
+.K q.on{background:var(--cur);color:#111}
+.F{background:repeating-linear-gradient(45deg,var(--fill) 0 2px,var(--clue) 2px 6px)!important}
+.ar{position:absolute;z-index:2;width:0;height:0;border:4px solid transparent;pointer-events:none}
+.ar.r{right:-6px;top:calc(50% - 4px);border-left:6px solid var(--ink);border-right:0}
+.two .ar.r{top:calc(25% - 4px)}
+.ar.d{bottom:-6px;left:calc(50% - 4px);border-top:6px solid var(--ink);border-bottom:0}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.load{padding:60px 0;text-align:center;font-style:italic;color:var(--mute)}
+</style>
+<main>
+<section>
+<div class="bar" aria-live="polite"><b id="ba">▸</b><p id="bq">Bir kutuya dokunun.</p><small id="bn"></small></div>
+<div class="wrap" id="wrap"><div class="bd" id="bd"><div class="load">Bulmaca dizgiye giriyor…</div></div></div>
+<p class="note" id="nt"></p>
+
+<style>
+.kb{display:none;margin:14px auto 0;max-width:620px;gap:6px;flex-direction:column}
+.kb.show{display:flex}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:52px;height:48px;border:1px solid var(--ink);background:var(--paper);font:700 18px 'PT Serif',serif;border-radius:3px;cursor:pointer;padding:0}
+.kb button.w{max-width:90px;flex:1.6;font-size:15px}
+.kb button:active{background:var(--cur)}
+</style>
+<div class="kb" id="kb"></div>
+</section>
+
+<style>
+aside{display:grid;gap:18px}
+.box{background:var(--paper);border:1px solid var(--ink);padding:14px}
+.box h2{font:400 22px/1.1 'Abril Fatface',serif;margin:0 0 10px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button,.box select{min-height:44px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;padding:6px 8px;border-radius:2px;font-size:15px}
+.btns button:hover{background:var(--hl)}
+.btns .pri{background:var(--ink);color:var(--paper);grid-column:1/-1}
+.btns .pri:hover{background:var(--red);color:#fff}
+button:focus-visible,select:focus-visible,.bd>div:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.box select{width:100%;margin-top:8px;font-size:16px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.st b{display:block;font:400 28px/1.1 'Abril Fatface',serif}
+.st span{font-size:13px;color:var(--mute)}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.box li{margin:3px 0}
+kbd{font:700 13px 'Archivo Narrow',sans-serif;border:1px solid var(--mute);padding:0 4px;border-radius:2px}
+</style>
+<aside>
+<div class="box">
+<h2>Durum</h2>
+<div class="st"><div><b id="tm">0:00</b><span>Süre</span></div><div><b id="pc">%0</b><span>Dolu</span></div><div><b id="wc">0</b><span>Kelime</span></div></div>
+</div>
+<div class="box">
+<h2>Bulmaca</h2>
+<div class="btns">
+<button id="bDay">Günün bulmacası</button>
+<button id="bNew">Yeni bulmaca</button>
+</div>
+<select id="sz" aria-label="Boyut"><option value="s">Küçük (9 × 10)</option><option value="m" selected>Orta (11 × 13)</option><option value="l">Büyük (13 × 16)</option></select>
+</div>
+<div class="box">
+<h2>Yardım</h2>
+<div class="btns">
+<button id="bChk" class="pri">Kontrol et</button>
+<button id="bLet">Harf aç</button>
+<button id="bWrd">Kelime aç</button>
+<button id="bClr">Temizle</button>
+<button id="bAll">Çözümü göster</button>
+<button id="bKb">Ekran klavyesi</button>
+</div>
+</div>
+<div class="box">
+<h2>Nasıl oynanır</h2>
+<ul>
+<li>Gri kutudaki tanımın cevabı, okun gösterdiği yöne yazılır.</li>
+<li>Bir harfe tekrar dokunmak yönü değiştirir; tanım kutusuna dokunmak o kelimeyi seçer.</li>
+<li><kbd>Ok tuşları</kbd> gezinir, <kbd>Boşluk</kbd> yön değiştirir, <kbd>Tab</kbd> sonraki kelimeye geçer.</li>
+<li>Günün bulmacası her gün değişir; Yeni bulmaca sınırsızdır.</li>
+</ul>
+</div>
+</aside>
+</main>
+
+<style>
+.md{position:fixed;inset:0;background:rgb(0 0 0/.5);display:none;place-items:center;z-index:20;padding:16px}
+.md.show{display:grid}
+.md>div{background:var(--paper);border:3px double var(--ink);padding:22px;max-width:380px;text-align:center}
+.md h3{font:400 34px/1.1 'Abril Fatface',serif;margin:0 0 8px}
+.md p{margin:0 0 16px}
+.md .btns{grid-template-columns:1fr 1fr}
+</style>
+<div class="md" id="md" role="dialog" aria-modal="true"><div><h3 id="mh"></h3><p id="mp"></p><div class="btns" id="mb"></div></div></div>
+
+<script>
+{
+const AL='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+const RAW=`AK|Beyaz
+AL|Kırmızı
+AN|Çok kısa süre
+AR|Utanma duygusu
+AS|Kâğıt oyununda birli
+AT|Binek hayvanı
+AY|Dünyanın uydusu
+AV|Avlanan hayvan
+AŞ|Pişmiş yemek
+AZ|Çok karşıtı
+AĞ|Balık tutma aracı
+EK|Katkı, ilave
+EL|Yabancı
+EN|Genişlik
+ER|Asker
+ET|Kasaptan alınır
+EV|Konut
+EŞ|Hayat arkadaşı
+İL|Vilayet
+İN|Mağara
+İP|Halat
+İZ|Ayak bırakır
+İÇ|Dış karşıtı
+İŞ|Uğraş, görev
+OD|Ateş
+OK|Yayla atılır
+ON|Dokuzdan sonra
+OT|Bitki
+OY|Seçimde kullanılır
+ÖÇ|İntikam
+ÖZ|Esas, cevher
+ÖN|Arka karşıtı
+UN|Ekmeğin hammaddesi
+UR|Tümör
+US|Akıl
+UÇ|Sivri kenar
+UD|Mızraplı çalgı
+ÜN|Şöhret
+ÜÇ|İkiden sonra
+SU|Hayat kaynağı
+NE|Neonun simgesi
+NA|Sodyumun simgesi
+FE|Demirin simgesi
+CA|Kalsiyumun simgesi
+AG|Gümüşün simgesi
+AU|Altının simgesi
+RA|Mısır güneş tanrısı
+LA|Bir nota
+Mİ|Bir nota
+RE|Bir nota
+DO|Bir nota
+FA|Bir nota
+Sİ|Bir nota
+YA|Veya
+VE|Bağlaç
+DE|Söyle
+ŞU|İşaret sıfatı
+BU|Yakını gösterir
+AB|Avrupa Birliği (kısaltma)
+TL|Türk lirası (kısaltma)
+KM|Kilometre (kısaltma)
+CM|Santimetre (kısaltma)
+TV|Televizyon (kısaltma)
+MS|Milattan sonra (kısaltma)
+MÖ|Milattan önce (kısaltma)
+ANA|Anne
+ATA|Ecdat
+ARI|Bal yapan böcek
+ADA|Etrafı su ile çevrili kara
+ACI|Elem, keder
+ARA|Fasıla
+ASA|Değnek
+AMA|Fakat
+ANI|Hatıra
+ASİ|İsyankâr
+ATİ|Gelecek
+AHU|Ceylan
+ALP|Yiğit
+ARP|Telli çalgı
+AŞK|Sevda
+AYI|Bal sever
+ALT|Üst karşıtı
+BAL|Arının ürünü
+BAŞ|Kafa
+BEL|Bahçıvan küreği
+BEY|Erkeğe saygı sözü
+BİR|Sayıların ilki
+BOY|Uzunluk
+BUZ|Donmuş su
+BAY|Erkeklere hitap
+BAZ|Asidin karşıtı
+BEŞ|Dörtten sonra
+CAN|Ruh
+CAM|Pencere malzemesi
+ÇAY|Rize'nin ürünü
+ÇAĞ|Devir
+ÇÖL|Kumluk yer
+ÇOK|Az karşıtı
+DAĞ|Yüksek yer
+DAL|Ağacın kolu
+DEV|Çok büyük
+DİL|Lisan
+DİZ|Bacağın bükülen yeri
+DUA|Yakarış
+DUL|Eşi ölmüş
+DUT|Ağaç meyvesi
+DÜŞ|Rüya
+DIŞ|İç karşıtı
+DEF|Tef
+EBE|Doğum yaptıran
+ECE|Kraliçe
+EDA|Naz, işve
+ELA|Ela göz rengi
+ERK|Güç, iktidar
+FAL|Kehanet
+GAZ|Benzin
+GEN|Kalıtım birimi
+GÖL|Durgun su
+GÖZ|Görme organı
+GÜL|Dikenli çiçek
+GÜN|Yirmi dört saat
+GOL|Futbolda sayı
+GEÇ|Erken karşıtı
+HAN|Kervansaray
+HAK|Adalet
+HAS|Saf, katıksız
+HUY|Mizaç
+ISI|Sıcaklık
+İKİ|Birden sonra
+İLK|Birinci
+İMA|Üstü kapalı söz
+İRİ|Büyük
+İYİ|Kötü karşıtı
+KAN|Damarda dolaşır
+KAR|Beyaz yağış
+KAŞ|Gözün üstünde
+KAT|Bina bölümü
+KAZ|Kümes hayvanı
+KEL|Saçsız
+KIL|Tüy
+KIŞ|Soğuk mevsim
+KİN|Garez
+KOL|Omuzdan ele uzanır
+KÖK|Bitkinin toprak altı
+KÖY|Küçük yerleşim yeri
+KUM|Plaj tanesi
+KUŞ|Kanatlı hayvan
+KUL|Köle
+KOR|Ateş parçası
+KÜP|Büyük toprak kap
+KOÇ|Erkek koyun
+LAF|Söz
+LAL|Dilsiz
+MAL|Servet
+MİL|Uzunluk ölçüsü
+MUM|Işık veren çubuk
+MAÇ|Karşılaşma
+MUŞ|Doğuda bir il
+NAL|At ayakkabısı
+NAR|Taneli meyve
+NEM|Rutubet
+NUR|Işık
+NAM|Ün, şöhret
+NİL|Mısır'ın nehri
+NOT|Karne derecesi
+NAZ|Eda
+NEY|Kamıştan çalgı
+OBA|Göçebe çadırı
+ODA|Evin bölümü
+OYA|İğne işi süs
+OVA|Düz geniş arazi
+ÖRF|Gelenek
+ÖTE|Beri karşıtı
+PAY|Hisse
+PUL|Mektuba yapıştırılır
+RAF|Dolap bölmesi
+RAY|Tren yolu
+REY|Oy
+ROL|Canlandırılan kişi
+SAZ|Bağlama
+SAÇ|Başta biter
+SEL|Taşkın
+SES|Kulakla duyulur
+SIR|Gizli şey
+SON|Bitiş
+SOY|Nesil
+SÖZ|Kelam
+SÜT|Beyaz içecek
+SAL|Tahta yüzer araç
+SAP|Bitkinin gövdesi
+SOL|Sağ karşıtı
+SAĞ|Sol karşıtı
+SET|Tenis bölümü
+ŞAN|Ün
+ŞAL|Omuz örtüsü
+ŞİŞ|Kebap demiri
+ŞEF|Yönetici
+TAÇ|Kral başlığı
+TAŞ|Kaya parçası
+TEL|İnce metal
+TER|Vücudun suyu
+TOP|Yuvarlak oyuncak
+TUZ|Yemeğin çeşnisi
+TÜY|Kuşu örter
+TİN|Ruh
+TAM|Eksiksiz
+TOK|Aç karşıtı
+TÜM|Bütün
+TAY|At yavrusu
+TUR|Dönüş, devir
+ULU|Yüce
+ÜST|Alt karşıtı
+VAN|Gölüyle ünlü il
+VAR|Yok karşıtı
+YAĞ|Zeytinden elde edilir
+YAZ|Sıcak mevsim
+YEL|Rüzgâr
+YER|Mekân
+YOL|Güzergâh
+YÜZ|Doksan dokuzdan sonra
+YIL|On iki ay
+ZAR|Tavla aracı
+ZİL|Kapıda çalar
+ACİL|Çabuk
+ARAÇ|Vasıta
+ARKA|Ön karşıtı
+ASIL|Esas
+ATEŞ|Alev
+AYNA|Görüntü yansıtır
+AKIL|Us
+AMCA|Babanın erkek kardeşi
+ABLA|Büyük kız kardeş
+AFİŞ|Duvar ilanı
+AĞRI|Doğuda bir il
+ALTI|Beşten sonra
+ARYA|Opera şarkısı
+ASIR|Yüzyıl
+ASİT|Bazın karşıtı
+ATOM|Maddenin yapı taşı
+BABA|Peder
+BİNA|Yapı
+BOĞA|Erkek sığır
+BOLU|Abant'ın ili
+BOYA|Renk verir
+CADDE|Geniş yol
+CAMİ|İbadethane
+CUMA|Haftanın beşinci günü
+DANA|Sığır yavrusu
+DAYI|Annenin erkek kardeşi
+DEDE|Büyükbaba
+DERE|Küçük akarsu
+DERS|Okulda işlenir
+DEVE|Çöl gemisi
+DİRİ|Canlı
+DİZİ|Televizyon serisi
+DÖRT|Üçten sonra
+EKİM|Yılın onuncu ayı
+EKİP|Takım
+ELEM|Keder
+ELLİ|Kırk dokuzdan sonra
+ELMA|Amasya'nın meyvesi
+EMEK|Zahmet
+EMİR|Buyruk
+ERİK|Ekşi yeşil meyve
+ESKİ|Yeni karşıtı
+ETEK|Kadın giysisi
+FARE|Kedinin avı
+FİLE|Kale ağı
+FİLM|Sinemada izlenir
+GECE|Gündüz karşıtı
+GEMİ|Deniz taşıtı
+HALA|Babanın kız kardeşi
+HALI|Yer döşemesi
+HAVA|Atmosfer
+HOCA|Öğretmen
+IŞIK|Aydınlık
+İLAN|Duyuru
+İLAÇ|Deva
+İNEK|Süt hayvanı
+İSİM|Ad
+KALE|Hisar
+KALP|Yürek
+KAPI|Giriş yeri
+KARA|Siyah
+KARS|Kaşarıyla ünlü il
+KASA|Para dolabı
+KEDİ|Miyavlar
+KENT|Şehir
+KEÇİ|Oğlağın annesi
+KİRA|Aylık ev bedeli
+KIRK|Otuz dokuzdan sonra
+KISA|Uzun karşıtı
+KULE|Yüksek yapı
+KUPA|Şampiyona ödülü
+KURT|Bozkurt
+KUZU|Koyun yavrusu
+KÖŞE|Kenar birleşimi
+LİRA|Para birimi
+MART|Yılın üçüncü ayı
+MASA|Ayaklı mobilya
+MÜZE|Eser sergilenir
+NANE|Ferahlatıcı bitki
+NEŞE|Sevinç
+NİNE|Büyükanne
+NOTA|Müzik işareti
+OCAK|Yılın ilk ayı
+ODUN|Yakacak
+OKUL|Mektep
+OLAY|Hadise
+OLTA|Balıkçı aracı
+ONUR|Şeref
+ORAN|Nispet
+ORDU|Fındığıyla ünlü il
+ORTA|Merkez
+OTEL|Konaklama yeri
+OTUZ|Yirmi dokuzdan sonra
+OYUN|Eğlence
+OZAN|Halk şairi
+ÖDEV|Görev
+ÖYKÜ|Hikâye
+PARA|Nakit
+PERİ|Masal varlığı
+RENK|Mavi ya da yeşil
+RİZE|Çayıyla ünlü il
+ROTA|Yön
+RÜYA|Düş
+SAAT|Zamanı gösterir
+SAHA|Oyun alanı
+SALI|Haftanın ikinci günü
+SARI|Limon rengi
+SAYI|Rakamla yazılır
+SEMA|Gökyüzü
+SİLO|Tahıl ambarı
+SIRA|Dizi
+SOBA|Isıtıcı
+ŞAİR|Şiir yazar
+ŞİİR|Manzum eser
+TAVA|Kızartma kabı
+TEPE|Küçük dağ
+TUNA|Avrupa'nın ırmağı
+UMUT|Ümit
+UYKU|Gece dinlenmesi
+UZAY|Feza
+UZUN|Kısa karşıtı
+ÜMİT|Umut
+ÜNLÜ|Meşhur
+ÜZÜM|Bağın meyvesi
+VADİ|Dağ arası düzlük
+YAKA|Gömlek kısmı
+YAPI|Bina
+YARA|Bere
+YASA|Kanun
+YAZI|Kalemle yazılır
+YEDİ|Altıdan sonra
+YELE|Aslanın boyun kılı
+YENİ|Eski karşıtı
+ADANA|Kebabıyla ünlü il
+AKŞAM|Gün batımı
+ARABA|Taşıt
+ARMUT|Ağaç meyvesi
+ASKER|Er
+ASLAN|Ormanın kralı
+ATLAS|Harita kitabı
+AYDIN|İnciriyle ünlü il
+AYRAN|Yoğurtlu içecek
+BAHAR|İlkbahar
+BAKIR|Kızıl metal
+BALIK|Suda yaşar
+BARIŞ|Savaş karşıtı
+BEYAZ|Kar rengi
+BİBER|Acı sebze
+BÖREK|Yufkalı hamur işi
+CEVİZ|Sert kabuklu yemiş
+ÇİLEK|Kırmızı meyve
+ÇORBA|Kaşıkla içilir
+DAVUL|Zurnanın eşi
+DEMİR|Sert metal
+DENİZ|Tuzlu su kütlesi
+DERGİ|Mecmua
+DOKUZ|Sekizden sonra
+DÜZEN|Nizam
+EKMEK|Fırından çıkar
+ELMAS|Değerli taş
+ERKEN|Geç karşıtı
+EYLÜL|Yılın dokuzuncu ayı
+FENER|Işık kaynağı
+FIRÇA|Ressam aracı
+FİKİR|Düşünce
+GÖNÜL|Kalp, yürek
+GÜNEŞ|Dünyanın yıldızı
+HABER|Gazetede okunur
+HAFTA|Yedi gün
+HAKEM|Maçı yönetir
+HAYAL|Düş
+HOROZ|Sabah öter
+HÜZÜN|Keder
+İNCİR|Aydın'ın meyvesi
+İZMİR|Ege'nin incisi
+KAHVE|Telveli içecek
+KALEM|Yazı aracı
+KANUN|Yasa
+KARGA|Gaklayan kuş
+KARNE|Not belgesi
+KAVUN|Yazlık meyve
+KAYIK|Küçük tekne
+KEBAP|Şişte pişer
+KEDER|Hüzün
+KEMAN|Yaylı çalgı
+KİTAP|Okunur
+KÖPEK|Havlar
+KÖPRÜ|İki yakayı bağlar
+KUTUP|Buzul bölgesi
+LİMAN|Gemi barınağı
+LİMON|Ekşi meyve
+MASAL|Peri hikâyesi
+MAYIS|Yılın beşinci ayı
+MOTOR|Taşıtı yürütür
+MUĞLA|Bodrum'un ili
+NEHİR|Irmak
+NİSAN|Yılın dördüncü ayı
+NİZAM|Düzen
+OĞLAK|Keçi yavrusu
+OPERA|Şarkılı tiyatro
+ORMAN|Ağaçlık
+ÖRDEK|Su kuşu
+PAZAR|Haftanın son günü
+PİLAV|Pirinç yemeği
+RADYO|Ses yayın aracı
+RAKAM|Sayı işareti
+RAKİP|Hasım
+REKOR|En iyi derece
+RESİM|Tablo
+ROMAN|Uzun anlatı
+SAHNE|Oyun sergilenir
+SANAT|Güzel eser yaratma
+SARAY|Hükümdar konutu
+SAYFA|Kitap yaprağı
+SAZAN|Tatlı su balığı
+SEKİZ|Yediden sonra
+SERÇE|Küçük kuş
+SERİN|Hafif soğuk
+SEVGİ|Muhabbet
+SICAK|Soğuk karşıtı
+SIFIR|Hiç
+SİLAH|Tabanca
+SİLGİ|Yanlışı siler
+SİMİT|Susamlı halka
+SİNOP|En kuzey ilimiz
+SOFRA|Yemek masası
+SOĞAN|Gözü yaşartır
+SOĞUK|Sıcak karşıtı
+SOKAK|Ara yol
+ŞAHİN|Yırtıcı kuş
+ŞEHİR|Kent
+ŞEKER|Tatlandırıcı
+ŞEREF|Onur
+ŞUBAT|Yılın ikinci ayı
+TAHTA|Kereste
+TAKIM|Ekip
+TAKSİ|Kiralık araba
+TATİL|Dinlenme
+TATLI|Acı karşıtı
+TAVUK|Yumurtlar
+TEKNE|Küçük gemi
+TEKER|Tekerlek
+TİLKİ|Kurnaz hayvan
+TOKAT|Şamar
+TUVAL|Resim bezi
+VİŞNE|Ekşi kiraz
+YAYLA|Yüksek düzlük
+YİRMİ|On dokuzdan sonra
+YÜREK|Kalp
+ZAFER|Galibiyet
+ZAMAN|Vakit
+ZURNA|Davulun eşi
+ADALET|Hak
+ANKARA|Başkent
+ARALIK|Yılın son ayı
+DAKİKA|Altmış saniye
+DEFTER|Yazı tutulur
+EDİRNE|Selimiye'nin ili
+ENERJİ|Erke
+FINDIK|Ordu'nun ürünü
+GAZETE|Her gün çıkar
+HEYKEL|Yontu
+KAPLAN|Çizgili kedigil
+KARPUZ|Yazın kesilir
+KARTAL|Yırtıcı kuş
+MANŞET|Gazete başlığı
+PEYNİR|Sütten yapılır
+SİNEMA|Film izlenir
+TEMMUZ|Yılın yedinci ayı
+TOPRAK|Bitki yetişir
+YAPRAK|Ağacın yeşili
+YILDIZ|Gökte parlar
+ZEYTİN|Yağı çıkarılır
+HAZİRAN|Yılın altıncı ayı
+KARINCA|Çalışkan böcek
+MADALYA|Derece ödülü
+OKYANUS|Büyük deniz
+TEBEŞİR|Kara tahta kalemi
+TİYATRO|Sahne sanatı`;
+const D=[];{const s=new Set();for(const l of RAW.split('\n')){const [w,q]=l.split('|');if(!q)continue;const W=w.trim();if(W.length<2||s.has(W)||[...W].some(c=>!AL.includes(c)))continue;s.add(W);D.push({w:W,q:q.trim()})}}
+const IX={};D.forEach((d,k)=>{for(let i=0;i<d.w.length;i++)(IX[d.w[i]]||(IX[d.w[i]]=[])).push([k,i])});
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SIZES={s:[10,9],m:[13,11],l:[16,13]};
+
+function once(R,C,rnd){
+  const g=[...Array(R)].map(()=>Array(C).fill(null)),W=[],used=new Set();
+  const isL=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&g[r][c]&&g[r][c].l;
+  function test(w,r,c,dir){
+    const n=w.length,dr=dir,dc=1-dir,pr=r-dr,pc=c-dc;
+    if(pr<0||pc<0||r+dr*(n-1)>=R||c+dc*(n-1)>=C)return -1;
+    const p=g[pr][pc];if(p&&(p.l||(dir?p.d!=null:p.r!=null)))return -1;
+    const er=r+dr*n,ec=c+dc*n;if(er<R&&ec<C&&g[er][ec]&&g[er][ec].l)return -1;
+    let x=0;
+    for(let i=0;i<n;i++){const rr=r+dr*i,cc=c+dc*i,e=g[rr][cc];
+      if(e){if(!e.l||e.l!==w[i]||(dir?e.dn!=null:e.a!=null))return -1;x++}
+      else if(dir?(isL(rr,cc-1)||isL(rr,cc+1)):(isL(rr-1,cc)||isL(rr+1,cc)))return -1}
+    return x===n?-1:x}
+  function put(k,r,c,dir){
+    const w=D[k].w,n=w.length,dr=dir,dc=1-dir,id=W.length;
+    let p=g[r-dr][c-dc];if(!p)p=g[r-dr][c-dc]={b:1};if(dir)p.d=id;else p.r=id;
+    const er=r+dr*n,ec=c+dc*n;if(er<R&&ec<C&&!g[er][ec])g[er][ec]={b:1};
+    for(let i=0;i<n;i++){const rr=r+dr*i,cc=c+dc*i;let e=g[rr][cc];if(!e)e=g[rr][cc]={l:w[i]};if(dir)e.dn=id;else e.a=id}
+    W.push({w,q:D[k].q,r,c,dir,n,kr:r-dr,kc:c-dc});used.add(k)}
+  function island(minL){
+    for(let t=0;t<500;t++){const k=Math.floor(rnd()*D.length);if(used.has(k)||D[k].w.length<minL)continue;
+      const dir=rnd()<.5?0:1,r=Math.floor(rnd()*R),c=Math.floor(rnd()*C);
+      if(test(D[k].w,r,c,dir)===0){put(k,r,c,dir);return true}}
+    return false}
+  island(5);
+  for(let guard=0;guard<600;guard++){
+    let best=null,bs=-1;
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const e=g[r][c];if(!e||!e.l)continue;
+      for(const dir of[0,1]){if(dir?e.dn!=null:e.a!=null)continue;
+        for(const[k,i]of IX[e.l]){if(used.has(k))continue;const sr=dir?r-i:r,sc=dir?c:c-i,v=test(D[k].w,sr,sc,dir);
+          if(v>0){const s=v*10+D[k].w.length*1.3+rnd()*7;if(s>bs){bs=s;best=[k,sr,sc,dir]}}}}}
+    if(best){put(...best);continue}
+    if(!island(2))break}
+  let L=0;for(const row of g)for(let c=0;c<C;c++){if(!row[c])row[c]={b:1,f:1};else if(row[c].l)L++}
+  return{R,C,g,W,L}}
+
+function build(size,seed){
+  const[R,C]=SIZES[size],rnd=rng(seed);let best=null;
+  for(let t=0;t<12;t++){const p=once(R,C,rnd);if(!best||p.L-p.W.length*.3>best.L-best.W.length*.3)best=p}
+  return best}
+
+const $=s=>document.getElementById(s),bd=$('bd'),wrap=$('wrap');
+const key=(r,c)=>r+','+c;
+let P,E={},BAD=new Set(),REV=new Set(),cur=null,dir=0,tm=0,done=0,meta,cells=[];
+const now=new Date(),ymd=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+$('dt').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('no').textContent='Sayı '+(Math.floor((now-new Date(now.getFullYear(),0,0))/864e5));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pid=()=>meta.kind+meta.seed+'-'+meta.size;
+function save(){if(!P)return;ls.set('cengel:'+pid(),{e:E,t:tm,rv:[...REV],d:done});ls.set('cengel:last',meta)}
+
+function load(m,saved){
+  meta=m;$('sz').value=m.size;
+  bd.innerHTML='<div class="load">Bulmaca dizgiye giriyor…</div>';
+  setTimeout(()=>{
+    P=build(m.size,m.seed);
+    const s=saved||ls.get('cengel:'+pid())||{};
+    E=s.e||{};tm=s.t||0;REV=new Set(s.rv||[]);done=s.d||0;BAD.clear();
+    $('nt').textContent=m.kind==='g'?'Günün bulmacası: bugün açan herkes aynı bulmacayı görür.':'Yeni bulmaca, size özel dizildi.';
+    render();
+    const w=P.W.find(w=>[...Array(w.n)].some((_,i)=>!E[key(w.r+w.dir*i,w.c+(1-w.dir)*i)]))||P.W[0];
+    select(w,true);save()},30)}
+
+function render(){
+  bd.style.setProperty('--C',P.C);let h='';
+  for(let r=0;r<P.R;r++)for(let c=0;c<P.C;c++){const e=P.g[r][c];
+    if(e.l)h+=`<div class="L" data-r="${r}" data-c="${c}"><b></b></div>`;
+    else if(e.f)h+='<div class="K F"></div>';
+    else{const two=e.r!=null&&e.d!=null;h+=`<div class="K${two?' two':''}" data-r="${r}" data-c="${c}">`;
+      if(e.r!=null)h+=`<q data-w="${e.r}"><span>${P.W[e.r].q}</span></q>`;
+      if(e.d!=null)h+=`<q data-w="${e.d}"><span>${P.W[e.d].q}</span></q>`;
+      if(e.r!=null)h+='<i class="ar r"></i>';if(e.d!=null)h+='<i class="ar d"></i>';h+='</div>'}}
+  bd.innerHTML=h;cells=[...bd.children];$('wc').textContent=P.W.length;fit()}
+function fit(){if(!P)return;const cs=Math.max(28,Math.min(50,Math.floor((wrap.clientWidth-8)/P.C)-1));bd.style.setProperty('--cs',cs+'px')}
+const ro=new ResizeObserver(fit);ro.observe(wrap);
+
+const cw=()=>{if(!cur)return null;const e=P.g[cur.r][cur.c];const id=dir?e.dn:e.a;return id==null?null:P.W[id]};
+const wcells=w=>[...Array(w.n)].map((_,i)=>[w.r+w.dir*i,w.c+(1-w.dir)*i]);
+function paint(){
+  const w=cw(),on=new Set(w?wcells(w).map(([r,c])=>key(r,c)):[]);let f=0,t=0;
+  for(let r=0;r<P.R;r++)for(let c=0;c<P.C;c++){const el=cells[r*P.C+c],e=P.g[r][c],k=key(r,c);
+    if(e.l){t++;if(E[k])f++;el.firstChild.textContent=E[k]||'';el.className='L'+(on.has(k)?' on':'')+(cur&&cur.r===r&&cur.c===c?' cur':'')+(BAD.has(k)?' bad':'')+(REV.has(k)?' rev':'')}
+    else if(!e.f)for(const q of el.querySelectorAll('q'))q.className=w&&+q.dataset.w===P.W.indexOf(w)?'on':''}
+  bd.classList.toggle('win',done===1);
+  $('pc').textContent='%'+Math.round(f/t*100);
+  if(w){$('ba').textContent=w.dir?'▾':'▸';$('bq').textContent=w.q;$('bn').textContent=w.n+' harf'}}
+
+function select(w,first){dir=w.dir;let t=wcells(w).find(([r,c])=>!E[key(r,c)]);if(!t||!first&&!t)t=[w.r,w.c];cur={r:t[0],c:t[1]};paint()}
+bd.addEventListener('click',ev=>{
+  const q=ev.target.closest('q'),el=ev.target.closest('[data-r]');if(!el||!P)return;
+  if(q){const k=P.g[+el.dataset.r][+el.dataset.c],ids=[k.r,k.d].filter(x=>x!=null);
+    let id=+q.dataset.w;const w0=cw();if(ids.length===2&&w0&&P.W.indexOf(w0)===id)id=ids.find(x=>x!==id);select(P.W[id]);return}
+  const r=+el.dataset.r,c=+el.dataset.c,e=P.g[r][c];if(!e.l)return;
+  if(cur&&cur.r===r&&cur.c===c){if((dir?e.a:e.dn)!=null)dir=1-dir}
+  else{cur={r,c};if((dir?e.dn:e.a)==null)dir=1-dir}
+  paint()});
+
+function step(d){const w=cw();if(!w)return;const cs=wcells(w),i=cs.findIndex(([r,c])=>r===cur.r&&c===cur.c),j=i+d;if(j>=0&&j<cs.length)cur={r:cs[j][0],c:cs[j][1]}}
+function nextWord(d=1){const w=cw(),i=w?P.W.indexOf(w):-1,n=P.W.length;
+  const ord=[...P.W.keys()].sort((a,b)=>P.W[a].kr-P.W[b].kr||P.W[a].kc-P.W[b].kc||P.W[a].dir-P.W[b].dir);
+  let p=ord.indexOf(i);for(let s=1;s<=n;s++){const w2=P.W[ord[(p+d*s+n*2)%n]];if(wcells(w2).some(([r,c])=>!E[key(r,c)])||s===n){select(w2,true);return}}}
+function type(ch){
+  if(!cur||done===2)return;const k=key(cur.r,cur.c);
+  if(!REV.has(k)){E[k]=ch;BAD.delete(k)}
+  const w=cw();if(w){const cs=wcells(w),i=cs.findIndex(([r,c])=>r===cur.r&&c===cur.c);
+    const nx=cs.slice(i+1).find(([r,c])=>!E[key(r,c)])||cs[i+1];if(nx)cur={r:nx[0],c:nx[1]};else if(cs.every(([r,c])=>E[key(r,c)]))nextWord()}
+  after()}
+function back(){if(!cur)return;const k=key(cur.r,cur.c);
+  if(E[k]&&!REV.has(k)){delete E[k];BAD.delete(k)}else{step(-1);const k2=key(cur.r,cur.c);if(!REV.has(k2)){delete E[k2];BAD.delete(k2)}}after()}
+function move(dr,dc){if(!cur)return;let r=cur.r+dr,c=cur.c+dc;
+  while(r>=0&&c>=0&&r<P.R&&c<P.C){if(P.g[r][c].l){cur={r,c};break}r+=dr;c+=dc}
+  const nd=dr?1:0,e=P.g[cur.r][cur.c];if((nd?e.dn:e.a)!=null)dir=nd;paint()}
+function after(){paint();if(!done&&P.W.every(w=>wcells(w).every(([r,c])=>E[key(r,c)]===P.g[r][c].l))){done=1;paint();win()}save()}
+
+addEventListener('keydown',ev=>{
+  if(!P||ev.ctrlKey||ev.metaKey||ev.altKey||$('md').classList.contains('show'))return;
+  const tg=ev.target.tagName;if(tg==='SELECT'||(tg==='BUTTON'&&(ev.key===' '||ev.key==='Enter')))return;
+  const k=ev.key;
+  if(k.length===1){const u=k.toLocaleUpperCase('tr-TR');if(AL.includes(u)){ev.preventDefault();type(u);return}
+    if(k===' '){ev.preventDefault();const e=P.g[cur.r][cur.c];if((dir?e.a:e.dn)!=null){dir=1-dir;paint()}return}}
+  const m={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[k];
+  if(m){ev.preventDefault();move(...m)}
+  else if(k==='Backspace'||k==='Delete'){ev.preventDefault();back()}
+  else if(k==='Tab'||k==='Enter'){ev.preventDefault();nextWord(ev.shiftKey?-1:1)}});
+
+const KB=['ERTYUIOPĞÜ','ASDFGHJKLŞİ','ZCVBNMÖÇ'];
+$('kb').innerHTML=KB.map((row,i)=>'<div>'+[...row].map(c=>`<button data-k="${c}">${c}</button>`).join('')+(i===2?'<button class="w" data-k="⌫" aria-label="Sil">⌫</button>':'')+'</div>').join('')+'<div><button class="w" data-k="yön">Yön değiştir</button><button class="w" data-k="son">Sonraki ›</button></div>';
+$('kb').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!P)return;const k=b.dataset.k;
+  if(k==='⌫')back();else if(k==='yön'){const e=P.g[cur.r][cur.c];if((dir?e.a:e.dn)!=null){dir=1-dir;paint()}}else if(k==='son')nextWord();else type(k)});
+let kbOn=matchMedia('(pointer:coarse)').matches;
+const kbSet=()=>{$('kb').classList.toggle('show',kbOn);ls.set('cengel:kb',kbOn)};{const s=ls.get('cengel:kb');if(s!=null)kbOn=s}kbSet();
+$('bKb').onclick=()=>{kbOn=!kbOn;kbSet()};
+
+function modal(h,p,btns){$('mh').textContent=h;$('mp').textContent=p;$('mb').innerHTML='';
+  for(const[t,f,pri]of btns){const b=document.createElement('button');b.textContent=t;if(pri)b.className='pri';b.style.gridColumn=btns.length===1?'1/-1':'';b.onclick=()=>{$('md').classList.remove('show');f&&f()};$('mb').append(b)}
+  $('md').classList.add('show');$('mb').firstChild.focus()}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function win(){modal('Tebrikler!',`Bulmacayı ${fmt(tm)} sürede eksiksiz çözdünüz${REV.size?` (${REV.size} harf açıldı)`:''}.`,[['Yeni bulmaca',()=>fresh(),1],['Kapat']])}
+
+$('bChk').onclick=()=>{if(!P)return;let n=0;for(const k in E){const[r,c]=k.split(',').map(Number);if(E[k]!==P.g[r][c].l){BAD.add(k);n++}}
+  paint();$('bq').textContent=n?`${n} yanlış harf işaretlendi.`:'Şimdiye kadar yazdıklarınızın hepsi doğru.'};
+function reveal(list){for(const[r,c]of list){const k=key(r,c);if(E[k]!==P.g[r][c].l){E[k]=P.g[r][c].l;REV.add(k);BAD.delete(k)}}after()}
+$('bLet').onclick=()=>{if(cur)reveal([[cur.r,cur.c]])};
+$('bWrd').onclick=()=>{const w=cw();if(w)reveal(wcells(w))};
+$('bClr').onclick=()=>modal('Temizlensin mi?','Yazdığınız bütün harfler silinecek.',[['Temizle',()=>{E={};REV.clear();BAD.clear();done=0;tm=0;paint();save()},1],['Vazgeç']]);
+$('bAll').onclick=()=>modal('Çözüm gösterilsin mi?','Bütün cevaplar yerine yazılır, bulmaca çözülmüş sayılmaz.',[['Göster',()=>{done=2;for(let r=0;r<P.R;r++)for(let c=0;c<P.C;c++)if(P.g[r][c].l){const k=key(r,c);if(E[k]!==P.g[r][c].l){E[k]=P.g[r][c].l;REV.add(k)}}BAD.clear();paint();save()},1],['Vazgeç']]);
+const fresh=()=>load({kind:'r',seed:Math.floor(Math.random()*1e9),size:$('sz').value});
+$('bNew').onclick=fresh;
+$('bDay').onclick=()=>load({kind:'g',seed:ymd*7+({s:1,m:2,l:3})[$('sz').value],size:$('sz').value});
+$('sz').onchange=()=>meta.kind==='g'?$('bDay').click():fresh();
+
+setInterval(()=>{if(P&&!done&&!document.hidden&&!$('md').classList.contains('show')){tm++;$('tm').textContent=fmt(tm);if(tm%5===0)save()}},1000);
+window.claude?.hot?.snapshot?.(()=>({meta,s:{e:E,t:tm,rv:[...REV],d:done}}));
+function start(d){d=d||{};if(d.meta)load(d.meta,d.s);else{const l=ls.get('cengel:last');load(l&&l.kind?l:{kind:'g',seed:ymd*7+2,size:'m'})}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
