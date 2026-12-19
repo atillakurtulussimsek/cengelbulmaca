@@ -16,7 +16,11 @@ Eski gazete sayfalarındaki gibi çengel bulmaca, tarayıcıda oynanır. Tanıml
 
 ## Çalıştırma
 
-Yerelde `index.html` dosyasını tarayıcıda açman yeterli.
+Oyun sözlüğü `kelimeler.txt` dosyasından okur, bu yüzden dosyaya çift tıklayarak değil küçük bir sunucuyla açılmalı:
+
+```bash
+python3 -m http.server 8080
+```
 
 Docker ile:
 
@@ -29,7 +33,8 @@ Ardından http://localhost:8080 adresini aç. Dokploy'da Build Type olarak **Doc
 
 ## Nasıl çalışır
 
-- **Sözlük:** `index.html` içindeki `RAW` sabitinde, her satırda `KELİME|Tanım` biçiminde.
+- **Sözlük:** `kelimeler.txt`, her satırda `KELİME|Tanım` ya da `KELİME|Tanım 1;Tanım 2`. Birden çok tanım varsa bulmacada biri rastgele seçilir.
+- **Denetim:** `node scripts/denetle.mjs` sözlüğü biçim, harf, tekrar ve tanım uzunluğu açısından tarar. Aynı denetim her PR'da GitHub Actions ile otomatik çalışır.
 - **Dizgi:** `build()` fonksiyonu kelimeleri ızgaraya kesişecek şekilde yerleştirir. Her kelimenin tanım kutusu ilk harfinden hemen öncedir (soldaki ya da üstteki kare). 12 deneme yapılır, en dolu ızgara seçilir.
 - **Tohum:** Günün bulmacası tarihten türetilen bir tohumla dizilir, bu yüzden herkeste aynıdır.
 
